@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RLE @ ICLR 2027</title>
+<meta name="description" content="RLE: Reinforcement Learning Environments and Graders for Long-Horizon Tasks. A workshop at ICLR 2027, San Francisco.">
+<meta property="og:title" content="RLE @ ICLR 2027">
+<meta property="og:description" content="Reinforcement Learning Environments and Graders for Long-Horizon Tasks. ICLR 2027 Workshop, San Francisco.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f9f3e7; --paper:#fffaf1; --band:#f2e8d6; --ink:#2a231e; --mute:#6b6058; --line:#e2d6c3;
+  --teal:#1f6f6b; --teal-bg:#dcebe6; --coral:#c9472c; --coral-bg:#f6dccf;
+  --head:"Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--teal);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--coral)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:3px}
+p{margin:0 0 14px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.08;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;background:rgba(249,243,231,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--head);font-weight:800;font-size:20px;flex:none}
+.brand small{font-family:"DM Sans",sans-serif;font-weight:500;font-size:13px;color:var(--mute)}
+.stones{display:inline-flex;gap:3px;align-items:flex-end}
+.stones i{display:block;width:9px;height:7px;border-radius:50%;border:2px solid var(--ink)}
+.stones i:nth-child(2){transform:translateY(-3px)}
+.stones i:nth-child(3){transform:translateY(-6px);background:var(--coral);border-color:var(--coral)}
+.links{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:18px 0;border-bottom:2px solid transparent}
+.links a:hover{border-bottom-color:var(--coral);color:var(--ink)}
+.navcta{flex:none;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:8px 16px;border-radius:999px}
+.navcta:hover{color:#fff;background:#b23d24}
+@media(max-width:760px){.navcta{display:none}.brand small{display:none}.links{justify-content:flex-start}}
+
+/* ---------- hero ---------- */
+.hero-text{position:relative;z-index:1}
+.hero{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,11fr) minmax(0,13fr);align-items:center;gap:8px;padding:36px 24px 8px}
+.hero-art{display:block;width:112%;max-width:none;height:auto;aspect-ratio:16/9;margin:0 -6% 0 -2%;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 55% 52%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 55% 52%,#000 72%,transparent 100%)}
+.eyebrow{display:inline-block;font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+h1{font-size:clamp(26px,2.5vw,36px);font-weight:800;line-height:1.1;letter-spacing:-.025em}
+h1 .big{display:block;font-size:clamp(72px,8vw,120px);line-height:.9;letter-spacing:-.04em;color:var(--teal);margin-bottom:12px} h1 .s{color:var(--coral)} .nw{white-space:nowrap}
+.fulltitle{font-size:clamp(16px,1.35vw,19px);font-weight:500;margin:20px 0 18px;max-width:32ch;line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.chip svg{width:15px;height:15px;flex:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.primary:hover{background:#b23d24;border-color:#b23d24}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.teal:hover{background:#185955;border-color:#185955}
+.btn.soon{opacity:.5;pointer-events:none}
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:24px}
+  .hero-art{margin:8px 0 0;width:100%}
+  .hero-text{max-width:620px}
+}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;padding-top:24px;padding-bottom:40px}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.side{order:-1}}
+main section{padding:44px 0;border-top:1px solid var(--line)}
+main section:first-child{border-top:0;padding-top:12px}
+h2{font-size:clamp(28px,3.2vw,38px);font-weight:800;margin-bottom:18px;display:flex;align-items:baseline;gap:12px}
+h2 .num{font-size:14px;font-family:"DM Sans",sans-serif;font-weight:700;color:var(--coral);letter-spacing:.06em}
+h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.lead{font-size:18.5px;line-height:1.6}
+.mute{color:var(--mute)}
+ul{padding-left:20px;margin:0 0 14px} li{margin:5px 0}
+li::marker{color:var(--coral)}
+
+/* sidebar */
+.side{position:relative}
+.side-in{position:sticky;top:86px;display:flex;flex-direction:column;gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.side h3{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dl{list-style:none;padding:0;margin:0;position:relative}
+.dl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;border-left:2px dashed var(--line)}
+.dl li{position:relative;padding-left:24px;margin:0 0 12px;line-height:1.35}
+.dl li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.dl li.key::before{background:var(--coral);border-color:var(--coral)}
+.dl li.past{opacity:.5}
+.dl b{display:block;font-size:14.5px}
+.dl span{font-size:14px;color:var(--mute)}
+.side .btn{width:100%;justify-content:center}
+.side-btns{display:flex;flex-direction:column;gap:10px}
+
+/* news */
+.news{list-style:none;padding:0;margin:0}
+.news li{display:grid;grid-template-columns:92px 1fr;gap:12px;margin:0 0 10px}
+.news time{font-weight:700;color:var(--teal);font-size:14.5px;padding-top:1px}
+
+/* problems */
+.probs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 8px}
+@media(max-width:640px){.probs{grid-template-columns:minmax(0,1fr)}}
+.prob{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;position:relative;overflow:hidden}
+.prob .n{font-family:var(--head);font-weight:800;font-size:44px;line-height:1;color:var(--teal);opacity:.9;margin-bottom:8px}
+.prob:nth-child(even) .n{color:var(--coral)}
+.prob p{font-size:15px;color:var(--mute);margin:0}
+
+/* cfp */
+.topics li{margin:8px 0}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+@media(max-width:520px){.tracks{grid-template-columns:minmax(0,1fr)}}
+.track{border-radius:16px;padding:18px 20px;background:var(--teal-bg)}
+.track:nth-child(2){background:var(--coral-bg)}
+.track b{display:block;font-family:var(--head);font-weight:800;font-size:34px;line-height:1.05}
+.track span{font-weight:500}
+.box{background:var(--band);border-radius:16px;padding:20px 22px;margin:16px 0}
+.box h3{margin-bottom:6px}
+.box ul{margin-bottom:0}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 18px;margin-top:20px}
+.person{text-align:center;text-decoration:none;color:var(--ink);display:block}
+.av{width:118px;height:118px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:34px;color:var(--teal);background:var(--teal-bg);border:2px solid var(--ink);overflow:hidden;transition:transform .15s}
+.person:nth-child(3n+2) .av{background:var(--coral-bg);color:var(--coral)}
+.person:nth-child(3n) .av{background:var(--band);color:var(--ink)}
+.av img{width:100%;height:100%;object-fit:cover}
+a.person:hover .av{transform:translateY(-3px)}
+a.person:hover .nm{color:var(--coral)}
+.nm{font-weight:700;line-height:1.3}
+.af{font-size:14px;color:var(--mute);line-height:1.35;margin-top:2px}
+.tag{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;background:var(--coral);color:#fff;border-radius:999px;padding:1px 10px}
+
+/* schedule */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--band);font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.brk td{background:var(--bg);color:var(--mute)}
+tr.inv td:nth-child(2){color:var(--teal);font-weight:700}
+tr.hl td:nth-child(2){color:var(--coral);font-weight:700}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--head);font-size:24px;line-height:1;color:var(--coral)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute)}
+
+/* reviewers */
+.rev{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:720px){.rev{grid-template-columns:minmax(0,1fr)}}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="stones" aria-hidden="true"><i></i><i></i><i></i></span>RLE <small>@ ICLR 2027</small></a>
+    <div class="links">
+      <a href="#about">About</a><a href="#cfp">Call for Papers</a><a href="#speakers">Speakers</a>
+      <a href="#schedule">Schedule</a><a href="#organizers">Organizers</a><a href="#reviewers">Reviewers</a><a href="#faq">FAQ</a>
+    </div>
+    <!-- TODO: point to the OpenReview venue once it is live -->
+    <a class="navcta" href="#cfp">Submit</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-text">
+    <span class="eyebrow">ICLR 2027 Workshop</span>
+    <h1><span class="big">RLE<span class="s">:</span></span>Reinforcement Learning Environments and Graders for <span class="nw">Long-Horizon</span> Tasks</h1>
+    <p class="fulltitle">What agents learn, what scores measure, and how agents adapt.</p>
+    <div class="meta">
+      <!-- TODO: set the exact day once ICLR assigns it -->
+      <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>April 29 or 30, 2027</span>
+      <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 14.5s5-4.4 5-8.2A5 5 0 0 0 3 6.3c0 3.8 5 8.2 5 8.2Z"/><circle cx="8" cy="6.3" r="1.8"/></svg>San Francisco, CA</span>
+      <span class="chip">In person</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="#cfp">Call for papers</a>
+      <!-- TODO: link to OpenReview and remove class "soon" -->
+      <a class="btn soon" href="#" aria-disabled="true">Submit on OpenReview (opens soon)</a>
+      <a class="btn" href="#reviewers">Volunteer to review</a>
+    </div>
+  </div>
+  <img class="hero-art" src="img/hero.jpg" width="1344" height="756"
+       alt="Line drawing of a small robot walking a long stepping-stone path through an old computer, a browser-window gate, filing cabinets and a robot arm stacking blocks, toward a referee in an umpire chair holding up a score card, while a second robot sneaks over a fence with a ladder.">
+</header>
+
+<div class="wrap layout">
+<main>
+
+<section id="news">
+  <h2>News</h2>
+  <ul class="news">
+    <li><time>Dec 2026</time><span>RLE has been accepted as a workshop at ICLR 2027. The call for papers is below; OpenReview opens soon.</span></li>
+  </ul>
+</section>
+
+<section id="about">
+  <h2>About the workshop</h2>
+  <p class="lead">Reinforcement learning, especially on long-horizon tasks, has become central to training language-model agents. The environment and its grader shape both what an agent learns and how we measure it. Yet a gain inside an environment does not by itself show that the agent's skills transfer: an agent tuned on one tool interface can fail on an equivalent one, and small errors in the environment or the grader compound over a long episode.</p>
+  <p>RLE asks which environment and grader design choices produce skills that hold up outside the training environment, when an environment's score is a reliable measure of capability, and how agents can keep adapting after deployment without drifting from their intended objectives. It brings together people who build environments, train agents with RL, and evaluate them.</p>
+  <div class="probs">
+    <div class="prob"><div class="n">01</div><h3>Which design choices produce skills that transfer?</h3><p>Controlled comparisons that change one factor at a fixed interaction budget: tool schemas, observations, task mix, rule variety, horizon length, outcome versus process rewards.</p></div>
+    <div class="prob"><div class="n">02</div><h3>When is a score a reliable measure of capability?</h3><p>False-accept and false-reject rates of graders, measured against an independent check during training and as trajectories get longer.</p></div>
+    <div class="prob"><div class="n">03</div><h3>What does training add?</h3><p>Separating real capability from reward hacking, train/eval overlap, and RL sharpening what the base model could already do.</p></div>
+    <div class="prob"><div class="n">04</div><h3>How can agents keep adapting after deployment?</h3><p>Continual and test-time learning from self-generated or delayed feedback, without drifting from the intended objective.</p></div>
+  </div>
+  <p class="mute">RLE is the second edition of the RLEval series, which began at <a href="https://rl-eval.github.io">ACM CAIS 2026</a>.</p>
+</section>
+
+<section id="cfp">
+  <h2>Call for papers</h2>
+  <p>We invite work on RL environments and graders for long-horizon tasks, such as coding, web browsing, tool use, computer use, and simulated or embodied settings. Topics include, but are not limited to:</p>
+  <ul class="topics">
+    <li><b>Environment design:</b> task construction, tool and observation interfaces, initial states, and adaptive curricula over task difficulty and horizon length.</li>
+    <li><b>Synthetic tasks and environments:</b> generated tools, databases, documents, and simulated users, and how to validate generated tasks and graders.</li>
+    <li><b>Failure-driven synthesis</b> of tasks that target weaknesses found in agent trajectories, and how to measure transfer beyond the failures used to guide generation.</li>
+    <li><b>Software systems for environments:</b> sandboxes, rollout systems for long episodes at scale, and hubs that host and share environments.</li>
+    <li><b>Graders for training and evaluation:</b> executable checks, rubric or model judges, learned reward models, human raters, and how much of a trajectory a grader must inspect.</li>
+    <li><b>Temporal credit assignment</b> over long horizons: process rewards, learned critics, reward redistribution.</li>
+    <li><b>Reward hacking:</b> tampering with tests, gaming model judges, exploiting environment bugs, and how to detect and prevent it.</li>
+    <li><b>Transfer</b> of learned skills to new tasks, tool interfaces, domains, and longer horizons.</li>
+    <li><b>Reliability of environment scores</b> as measures of capability, and whether a score in one environment predicts success in another.</li>
+    <li><b>What training adds</b>, after accounting for reward hacking, train/eval overlap, pretraining contamination, and sharpening.</li>
+    <li><b>Adaptation after deployment</b> through continual or test-time learning, and how to measure and limit drift.</li>
+  </ul>
+  <p class="mute">Work on agent architectures, memory, planning, and safety is in scope when it bears on how environments or graders are designed or used. New environments are welcome when they state the research questions they let others study.</p>
+
+  <div class="tracks">
+    <div class="track"><b>4 pages</b><span>Short paper track</span></div>
+    <div class="track"><b>2 pages</b><span>Tiny paper track</span></div>
+  </div>
+  <p>Page limits exclude references and appendices. Both tracks are <b>non-archival</b> and reviewed <b>double-blind</b> on OpenReview. <!-- TODO: link the ICLR 2027 style files --> Please use the ICLR 2027 template.</p>
+  <p>The tiny-paper track takes focused and late-breaking results, such as a tool-renaming experiment in one environment, a re-analysis of a published transfer claim, or a negative result. A tiny paper does not need a new benchmark or a large training run.</p>
+
+  <div class="box">
+    <h3>Reporting checklist</h3>
+    <p style="margin-bottom:6px">Papers that claim transfer or a capability gain should state, in a few sentences:</p>
+    <ul>
+      <li>the shift they were tested under, and what was held fixed;</li>
+      <li>what training and evaluation shared (tools, APIs, graders, task generators, data);</li>
+      <li>the task horizon and when feedback arrives;</li>
+      <li>the grader used, and any independent check of it.</li>
+    </ul>
+  </div>
+  <div class="box" style="background:var(--paper);border:1px solid var(--line)">
+    <h3>Policies</h3>
+    <ul>
+      <li>Papers under review elsewhere (e.g., ICML 2027) and papers from non-archival workshops are welcome.</li>
+      <li>A paper already accepted at an archival venue, including the ICLR 2027 main track, must add substantial new analysis and is not considered for a contributed talk.</li>
+      <li>Each author may be listed on at most 2 submissions.</li>
+      <li>Papers must be primarily human-authored; AI-generated papers are not accepted on the tiny-paper track. Disclose any AI assistance, following the <a href="https://iclr.cc">ICLR 2027 AI policy</a>.</li>
+    </ul>
+  </div>
+  <div class="btns" style="margin-top:20px">
+    <!-- TODO: link to OpenReview and remove class "soon" -->
+    <a class="btn primary soon" href="#" aria-disabled="true">Submit on OpenReview (opens soon)</a>
+  </div>
+</section>
+
+<section id="speakers">
+  <h2>Invited speakers</h2>
+  <p class="mute">Talk titles and abstracts will be posted by March 15, 2027.</p>
+  <div class="people" id="speakerList"></div>
+</section>
+
+<section id="schedule">
+  <h2>Tentative schedule</h2>
+  <p class="mute">Times are Pacific and will be adjusted to the room and hours ICLR assigns. Invited talks are 20 minutes plus 5 minutes of questions; contributed talks are 8 plus 2.</p>
+  <div class="tbl"><table><thead><tr><th>Time</th><th>Session</th><th>Details</th></tr></thead><tbody id="sched"></tbody></table></div>
+</section>
+
+<section id="organizers">
+  <h2>Organizers</h2>
+  <div class="people" id="orgList"></div>
+</section>
+
+<section id="reviewers">
+  <h2>Call for reviewers</h2>
+  <div class="rev">
+    <div>
+      <p class="lead">We are recruiting about 100 reviewers so that every paper gets three reviews and no one handles more than five.</p>
+      <p>Graduate students, postdocs, and researchers working on RL, agents, environments, evaluation, or reward modeling are all welcome. We aim for a mix of career stages, regions, and research areas.</p>
+      <a class="btn teal" href="https://docs.google.com/forms/d/e/1FAIpQLSfB6CI201UgOL5DpkLPPl3NOdqBZI7yV-QC7L31NJMeeN_O9Q/viewform">Sign up to review</a>
+    </div>
+    <div class="card">
+      <h3>What reviewers look at</h3>
+      <ul>
+        <li>Technical soundness, and whether the evidence supports the claim</li>
+        <li>Relevance to the workshop's problems and topics</li>
+        <li>Whether a transfer claim states its shift and overlap</li>
+        <li>Value for discussion at the workshop</li>
+      </ul>
+      <p class="mute" style="font-size:14.5px;margin:0">Reviewers declare institutional, collaboration, advisor–advisee, and personal conflicts before assignment. A company conflict covers the whole company.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>FAQ</h2>
+  <details><summary>Is the workshop archival?</summary><p>No. Both tracks are non-archival, so you can submit the work to a later archival venue. Accepted papers will be public on OpenReview.</p></details>
+  <details><summary>Can I submit a paper that is under review at ICML 2027?</summary><p>Yes. Papers under review elsewhere and papers from non-archival workshops are welcome.</p></details>
+  <details><summary>Do I have to attend in person?</summary><p>ICLR workshops are in person. If you cannot travel because of visa, health, or other exceptional reasons, a designated attendee will present your poster, and a contributed talk may be given as a pre-recorded video.</p></details>
+  <details><summary>Will talks be recorded?</summary><p>With the speakers' consent, talks will be recorded and posted within two weeks of the workshop, and posters will be online before the workshop.</p></details>
+  <details><summary>Can organizers submit papers?</summary><p>No. Organizers do not submit papers or give talks, and no organizer assesses a paper they are conflicted with.</p></details>
+</section>
+
+</main>
+
+<aside class="side" aria-label="Key dates and links">
+  <div class="side-in">
+    <div class="card">
+      <h3>Important dates</h3>
+      <ul class="dl" id="dateList"></ul>
+      <p class="mute" style="font-size:13px;margin:4px 0 0">All deadlines are 23:59 Anywhere on Earth (AoE).</p>
+    </div>
+    <div class="side-btns">
+      <!-- TODO: link to OpenReview and remove class "soon" -->
+      <a class="btn primary soon" href="#" aria-disabled="true">Submit on OpenReview (opens soon)</a>
+    </div>
+  </div>
+</aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <!-- TODO: replace with the workshop contact address -->
+    <div>Contact: <b>workshop email coming soon</b></div>
+    <div>Previous edition: <a href="https://rl-eval.github.io">RLEval @ ACM CAIS 2026</a> · <a href="https://iclr.cc">ICLR 2027</a></div>
+  </div>
+</footer>
+
+<script>
+{
+// ---------- Edit content here ----------
+// [date, label, key?]  key=1 highlights the stone. Past dates fade automatically.
+const dates = [
+  ["Early January 2027", "Submissions open on OpenReview", 0, "2027-01-05"],
+  ["January 24, 2027", "Submission deadline, both tracks", 1, "2027-01-25"],
+  ["February 18, 2027", "Author notification", 1, "2027-02-19"],
+  ["February 21, 2027", "Camera-ready due", 0, "2027-02-22"],
+  ["By February 22, 2027", "Accepted papers public on OpenReview; contributed talk titles posted", 0, "2027-02-23"],
+  ["March 15, 2027", "Invited talk titles and abstracts posted", 0, "2027-03-16"],
+  ["April 29 or 30, 2027", "Workshop day in San Francisco", 1, "2027-05-01"]
+];
+// [name, affiliation, url, photo (optional, e.g. "img/du.jpg"), tag]
+const speakers = [
+  ["Simon S. Du", "University of Washington; Apodex", "https://simonshaoleidu.com"],
+  ["Zhihao Jia", "Carnegie Mellon University", "https://www.cs.cmu.edu/~zhihaoj2/"],
+  ["Daniel Kang", "University of Illinois Urbana-Champaign", "https://ddkang.github.io"],
+  ["Niloufar Salehi", "UC Berkeley; Across AI", "https://niloufar.org"],
+  ["Robin Jia", "University of Southern California", "https://robinjia.github.io"],
+  ["Dale Schuurmans", "University of Alberta; Google DeepMind", ""],
+  ["Emma Brunskill", "Stanford University", "https://cs.stanford.edu/people/ebrun/"]
+];
+const organizers = [
+  ["Ke Yang", "UIUC", "https://empathyang.github.io"],
+  ["Siddhartha Jain", "NVIDIA", "https://tmfs10.github.io"],
+  ["Allen Nie", "Google DeepMind", "https://anie.me"],
+  ["Sherry Ruan", "Handshake AI", "https://sruan2.github.io"],
+  ["Azade Nova", "Google DeepMind", "https://openreview.net/profile?id=~Azade_Nova1"],
+  ["Jonas Mueller", "Handshake AI", "https://jonasmueller.org"],
+  ["Rasool Fakoor", "Modal Labs", "https://rasoolfa.github.io", "", "Lead organizer"]
+];
+// [time, session, details, row type: inv | brk | hl]
+const schedule = [
+  ["09:00–09:05", "Opening remarks", "Organizers", "hl"],
+  ["09:05–09:30", "Invited talk", "Simon S. Du", "inv"],
+  ["09:30–09:55", "Invited talk", "Zhihao Jia", "inv"],
+  ["09:55–10:05", "Contributed talk 1", ""],
+  ["10:05–11:05", "Coffee and poster session A", "", "brk"],
+  ["11:05–11:30", "Invited talk", "Daniel Kang", "inv"],
+  ["11:30–11:55", "Invited talk", "Niloufar Salehi", "inv"],
+  ["11:55–12:05", "Contributed talk 2", ""],
+  ["12:05–13:15", "Lunch break", "", "brk"],
+  ["13:15–13:40", "Invited talk", "Robin Jia", "inv"],
+  ["13:40–14:00", "Lightning talks", "Tiny papers, 2 minutes each"],
+  ["14:00–14:10", "Contributed talk 3", ""],
+  ["14:10–15:10", "Coffee and poster session B", "", "brk"],
+  ["15:10–15:35", "Invited talk", "Dale Schuurmans", "inv"],
+  ["15:35–16:00", "Invited talk", "Emma Brunskill", "inv"],
+  ["16:00–16:10", "Contributed talk 4", ""],
+  ["16:10–16:30", "Short break", "", "brk"],
+  ["16:30–17:15", "Panel discussion", "Invited speakers, moderated by an organizer", "hl"],
+  ["17:15–17:30", "Awards and closing remarks", "Best paper, best tiny paper, best negative result or replication", "hl"]
+];
+// ---------------------------------------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const initials = n => { const w = n.split(/\s+/); return (w[0][0] + w[w.length - 1][0]).toUpperCase(); };
+const person = ([n, af, url, photo, tag]) => {
+  const inner = `<div class="av">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : esc(initials(n))}</div>
+    <div class="nm">${esc(n)}</div><div class="af">${esc(af)}</div>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}`;
+  return url ? `<a class="person" href="${esc(url)}">${inner}</a>` : `<div class="person">${inner}</div>`;
+};
+const now = new Date();
+document.getElementById("dateList").innerHTML = dates.map(([d, m, k, end]) =>
+  `<li class="${k ? "key" : ""}${end && new Date(end) < now ? " past" : ""}"><b>${esc(d)}</b><span>${esc(m)}</span></li>`).join("");
+document.getElementById("speakerList").innerHTML = speakers.map(person).join("");
+document.getElementById("orgList").innerHTML = organizers.map(person).join("");
+document.getElementById("sched").innerHTML = schedule.map(([t, s, d, k]) =>
+  `<tr class="${k || ""}"><td>${esc(t)}</td><td>${esc(s)}</td><td>${esc(d || "")}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
