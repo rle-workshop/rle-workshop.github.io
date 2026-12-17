@@ -360,22 +360,22 @@ const dates = [
 ];
 // [name, affiliation, url, photo (optional, e.g. "img/du.jpg"), tag]
 const speakers = [
-  ["Simon S. Du", "University of Washington; Apodex", "https://simonshaoleidu.com"],
-  ["Zhihao Jia", "Carnegie Mellon University", "https://www.cs.cmu.edu/~zhihaoj2/"],
-  ["Daniel Kang", "University of Illinois Urbana-Champaign", "https://ddkang.github.io"],
-  ["Niloufar Salehi", "UC Berkeley; Across AI", "https://niloufar.org"],
-  ["Robin Jia", "University of Southern California", "https://robinjia.github.io"],
-  ["Dale Schuurmans", "University of Alberta; Google DeepMind", ""],
-  ["Emma Brunskill", "Stanford University", "https://cs.stanford.edu/people/ebrun/"]
+  ["Simon S. Du", "University of Washington; Apodex", "https://simonshaoleidu.com", "img/people/du.jpg"],
+  ["Zhihao Jia", "Carnegie Mellon University", "https://www.cs.cmu.edu/~zhihaoj2/", "img/people/jia-z.jpg"],
+  ["Daniel Kang", "University of Illinois Urbana-Champaign", "https://ddkang.github.io", "img/people/kang.jpg"],
+  ["Niloufar Salehi", "UC Berkeley; Across AI", "https://niloufar.org", "img/people/salehi.jpg"],
+  ["Robin Jia", "University of Southern California", "https://robinjia.github.io", "img/people/jia-r.jpg"],
+  ["Dale Schuurmans", "University of Alberta; Google DeepMind", "", "img/people/schuurmans.jpg"],
+  ["Emma Brunskill", "Stanford University", "https://cs.stanford.edu/people/ebrun/", "img/people/brunskill.jpg"]
 ];
 const organizers = [
-  ["Ke Yang", "UIUC", "https://empathyang.github.io"],
-  ["Siddhartha Jain", "NVIDIA", "https://tmfs10.github.io"],
-  ["Allen Nie", "Google DeepMind", "https://anie.me"],
-  ["Sherry Ruan", "Handshake AI", "https://sruan2.github.io"],
-  ["Azade Nova", "Google DeepMind", "https://openreview.net/profile?id=~Azade_Nova1"],
-  ["Jonas Mueller", "Handshake AI", "https://jonasmueller.org"],
-  ["Rasool Fakoor", "Modal Labs", "https://rasoolfa.github.io", "", "Lead organizer"]
+  ["Ke Yang", "UIUC", "https://empathyang.github.io", "img/people/yang.jpg"],
+  ["Siddhartha Jain", "NVIDIA", "https://tmfs10.github.io", "img/people/jain.jpg"],
+  ["Allen Nie", "Google DeepMind", "https://anie.me", "img/people/nie.jpg"],
+  ["Sherry Ruan", "Handshake AI", "https://sruan2.github.io", "img/people/ruan.jpg"],
+  ["Azade Nova", "Google DeepMind", "https://openreview.net/profile?id=~Azade_Nova1", "img/people/nova.jpg"],
+  ["Jonas Mueller", "Handshake AI", "https://jonasmueller.org", "img/people/mueller.jpg"],
+  ["Rasool Fakoor", "Modal Labs", "https://rasoolfa.github.io", "img/people/fakoor.jpg", "Lead organizer"]
 ];
 // [time, session, details, row type: inv | brk | hl]
 const schedule = [
@@ -403,7 +403,7 @@ const schedule = [
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const initials = n => { const w = n.split(/\s+/); return (w[0][0] + w[w.length - 1][0]).toUpperCase(); };
 const person = ([n, af, url, photo, tag]) => {
-  const inner = `<div class="av">${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : esc(initials(n))}</div>
+  const inner = `<div class="av">${photo ? `<img src="${esc(photo)}" alt="">` : esc(initials(n))}</div>
     <div class="nm">${esc(n)}</div><div class="af">${esc(af)}</div>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}`;
   return url ? `<a class="person" href="${esc(url)}">${inner}</a>` : `<div class="person">${inner}</div>`;
 };
