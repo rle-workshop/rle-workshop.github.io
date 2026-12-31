@@ -114,6 +114,7 @@ li::marker{color:var(--coral)}
 
 /* cfp */
 .topics li{margin:8px 0}
+#cfp a{overflow-wrap:anywhere}
 .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
 @media(max-width:520px){.tracks{grid-template-columns:minmax(0,1fr)}}
 .track{border-radius:16px;padding:18px 20px;background:var(--teal-bg)}
@@ -241,30 +242,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <p class="mute">Work on agent architectures, memory, planning, and safety is in scope when it bears on how environments or graders are designed or used. New environments are welcome when they state the research questions they let others study.</p>
 
   <div class="tracks">
-    <div class="track"><b>Short paper track</b></div>
-    <div class="track"><b>Tiny paper track</b></div>
+    <div class="track"><b>5 pages</b><span>Short paper track</span></div>
+    <div class="track"><b>3 pages</b><span>Tiny paper track</span></div>
   </div>
-  <p>Both tracks are <b>non-archival</b> and reviewed <b>double-blind</b> on OpenReview. Please use the ICLR 2027 template (see the <a href="https://iclr.cc/Conferences/2027/AuthorGuidelines">ICLR 2027 Author Guide</a>).</p>
-  <p>The tiny-paper track takes focused and late-breaking results, such as a tool-renaming experiment in one environment, a re-analysis of a published transfer claim, or a negative result. A tiny paper does not need a new benchmark or a large training run.</p>
+  <p>We welcome submissions in two tracks:</p>
+  <ul>
+    <li><b>Short paper (up to 5 pages):</b> This track welcomes original, technically rigorous, and well-supported research contributions, with a more concise presentation than usual full-length papers (10 pages).</li>
+    <li><b>Tiny paper (up to 3 pages):</b> The Tiny paper track welcomes focused and late-breaking contributions that offer new insights, challenge existing claims, or report unexpected or negative results. The emphasis is on the significance of the findings rather than the scale of the experiments.</li>
+  </ul>
+  <p>Page limits exclude references and appendices. Both tracks are <b>non-archival</b>, and submissions will undergo <b>double-blind</b> review on OpenReview. Authors must use the ICLR 2027 template (see the <a href="https://iclr.cc/Conferences/2027/AuthorGuidelines">ICLR 2027 Author Guide</a>). Submissions that do not comply with the formatting requirements or page limits will be desk-rejected.</p>
   <p>Since 2025, ICLR has discontinued the separate “Tiny Papers” track, and is instead requiring each workshop to accept short (3–5 pages in ICLR format, exact page length to be determined by each workshop) paper submissions, with an eye towards inclusion; see <a href="https://iclr.cc/Conferences/2025/CallForTinyPapers">https://iclr.cc/Conferences/2025/CallForTinyPapers</a> for a history of the ICLR tiny papers initiative. Authors of these papers will be earmarked for potential funding from ICLR, but need to submit a separate application for Financial Assistance that evaluates their eligibility. This application for Financial Assistance to attend ICLR 2027 will become available on <a href="https://iclr.cc/Conferences/2027/">https://iclr.cc/Conferences/2027/</a> in February.</p>
 
   <div class="box">
-    <h3>Reporting checklist</h3>
-    <p style="margin-bottom:6px">Papers that claim transfer or a capability gain should state, in a few sentences:</p>
-    <ul>
-      <li>the shift they were tested under, and what was held fixed;</li>
-      <li>what training and evaluation shared (tools, APIs, graders, task generators, data);</li>
-      <li>the task horizon and when feedback arrives;</li>
-      <li>the grader used, and any independent check of it.</li>
-    </ul>
+    <h3>Best paper award</h3>
+    <p style="margin:0">We will select one paper for the Best Paper Award from among all accepted papers across both tracks, based on reviewer feedback, originality, technical rigor, and potential impact.</p>
   </div>
   <div class="box" style="background:var(--paper);border:1px solid var(--line)">
     <h3>Policies</h3>
     <ul>
       <li>Papers under review elsewhere (e.g., ICML 2027) and papers from non-archival workshops are welcome.</li>
-      <li>A paper already accepted at an archival venue, including the ICLR 2027 main track, must add substantial new analysis and is not considered for a contributed talk.</li>
-      <li>Each author may be listed on at most 2 submissions.</li>
-      <li>Papers must be primarily human-authored; AI-generated papers are not accepted on the tiny-paper track. Disclose any AI assistance, following the <a href="https://iclr.cc/Conferences/2027/AIPolicyForAuthors">ICLR 2027 AI policy</a>.</li>
+      <li>Papers previously accepted at archival venues or accepted to the ICLR 2027 main track are not eligible for submission.</li>
+      <li>Following recent conference policies and to manage the growing volume of submissions, we are introducing the following submission caps:
+        <ul>
+          <li>Authors who have never had a paper accepted for publication at a major machine learning conference or journal may submit at most one paper as a first author to this year’s workshop.</li>
+          <li>For everyone else, at most two submissions per author in total are permitted, regardless of authorship position (first, second, third, last, etc.).</li>
+        </ul>
+        If an author exceeds the submission cap, submissions will be randomly selected for desk rejection until the limit is satisfied.</li>
+      <li>While AI assistance can be utilized during paper writing, a paper must be primarily human-authored, and AI-generated papers will be desk-rejected. Disclose any AI assistance, following the <a href="https://iclr.cc/Conferences/2027/AIPolicyForAuthors">ICLR 2027 AI policy</a>.</li>
+      <li>For AI usage in reviews, we will be following the <a href="https://iclr.cc/Conferences/2027/AIPolicyForReviewers">ICLR 2027 AI policy for Reviewers</a>.</li>
     </ul>
   </div>
   <div class="btns" style="margin-top:20px">
@@ -347,11 +352,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 // ---------- Edit content here ----------
 // [date, label, key?]  key=1 highlights the stone. Past dates fade automatically.
 const dates = [
-  ["Early January 2027", "Submissions open on OpenReview", 0, "2027-01-05"],
+  ["January 10, 2027", "Submissions open on OpenReview", 0, "2027-01-11"],
   ["January 24, 2027", "Submission deadline, both tracks", 1, "2027-01-25"],
   ["February 18, 2027", "Author notification", 1, "2027-02-19"],
-  ["February 21, 2027", "Camera-ready due", 0, "2027-02-22"],
-  ["By February 22, 2027", "Accepted papers public on OpenReview; contributed talk titles posted", 0, "2027-02-23"],
+  ["February 25, 2027", "Camera-ready due", 0, "2027-02-26"],
+  ["February 26, 2027", "Accepted papers public on OpenReview; contributed talk titles posted", 0, "2027-02-27"],
   ["March 15, 2027", "Invited talk titles and abstracts posted", 0, "2027-03-16"],
   ["April 29 or 30, 2027", "Workshop day in San Francisco", 1, "2027-05-01"]
 ];
@@ -362,7 +367,6 @@ const speakers = [
   ["Daniel Kang", "University of Illinois Urbana-Champaign", "https://ddkang.github.io", "img/people/kang.jpg"],
   ["Niloufar Salehi", "UC Berkeley; Across AI", "https://niloufar.org", "img/people/salehi.jpg"],
   ["Robin Jia", "University of Southern California", "https://robinjia.github.io", "img/people/jia-r.jpg"],
-  ["Dale Schuurmans", "University of Alberta; Google DeepMind", "", "img/people/schuurmans.jpg"],
   ["Emma Brunskill", "Stanford University", "https://cs.stanford.edu/people/ebrun/", "img/people/brunskill.jpg"],
   ["Stefano Soatto", "UCLA", "https://web.cs.ucla.edu/~soatto/", "img/people/soatto.jpg"],
   ["Anastasios Angelopoulos", "Arena", "https://scholar.google.com/citations?user=nfX25MMAAAAJ", "img/people/angelopoulos.jpg"]
@@ -391,12 +395,12 @@ const schedule = [
   ["13:40–14:00", "Lightning talks", "Tiny papers, 2 minutes each"],
   ["14:00–14:10", "Contributed talk 3", ""],
   ["14:10–15:10", "Coffee and poster session B", "", "brk"],
-  ["15:10–15:35", "Invited talk", "Dale Schuurmans", "inv"],
+  ["15:10–15:35", "Invited talk", "Invited speaker", "inv"],
   ["15:35–16:00", "Invited talk", "Emma Brunskill", "inv"],
   ["16:00–16:10", "Contributed talk 4", ""],
   ["16:10–16:30", "Short break", "", "brk"],
   ["16:30–17:15", "Panel discussion", "Invited speakers, moderated by an organizer", "hl"],
-  ["17:15–17:30", "Awards and closing remarks", "Best paper, best tiny paper, best negative result or replication", "hl"]
+  ["17:15–17:30", "Awards and closing remarks", "Best paper award", "hl"]
 ];
 // ---------------------------------------
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
